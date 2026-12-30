@@ -19,7 +19,7 @@ rm -rf "$work/vicevox/build"
 "$cli" plugin package "$work/vicevox" -o "$work/vicevox.difypkg"
 
 run() { name=$1; shift; docker run -d --label fleet=1 --network host --name "vv-dify-$name" "$@" >/dev/null; }
-run db -e POSTGRES_PASSWORD=test -e POSTGRES_DB=dify postgres:16 -c port=25003 -c listen_addresses=127.0.0.1
+run db --tmpfs /var/lib/postgresql/data -e POSTGRES_PASSWORD=test -e POSTGRES_DB=dify postgres:16 -c port=25003 -c listen_addresses=127.0.0.1
 run redis redis:8-alpine redis-server --port 25004 --bind 127.0.0.1 --requirepass test
 until docker exec vv-dify-db pg_isready -q -p 25003 -h 127.0.0.1; do sleep 1; done
 docker exec vv-dify-db createdb -U postgres -p 25003 -h /var/run/postgresql dify_plugin
