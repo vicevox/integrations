@@ -1,0 +1,38 @@
+version: 0.1.0
+type: plugin
+author: vicevox
+name: vicevox
+label:
+  en_US: ViceVox
+description:
+  en_US: 'Social media from your own accounts: post, reply to comments, answer direct messages, like,
+    follow and read on 43 platforms, such as X, Instagram, LinkedIn, TikTok, Reddit and Bluesky.'
+icon: icon.svg
+icon_dark: icon-dark.svg
+repo: https://github.com/vicevox/integrations/tree/main/dify
+contact: contact@vicevox.com
+tags:
+- social
+- agent
+resource:
+  memory: 268435456
+  permission: {}
+network:
+  domains:
+  - api.vicevox.com
+plugins:
+  tools:
+  - provider/vicevox.yaml
+meta:
+  version: 0.0.1
+  arch:
+  - amd64
+  - arm64
+  runner:
+    language: python
+    version: '3.12'
+    entrypoint: main
+  minimum_dify_version: 1.15.0
+created_at: 2026-12-30T00:00:00+00:00
+privacy: PRIVACY.md
+verified: false

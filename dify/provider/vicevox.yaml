@@ -1,0 +1,40 @@
+identity:
+  author: vicevox
+  name: vicevox
+  label:
+    en_US: ViceVox
+  description:
+    en_US: Post, reply, send messages and read on 43 social platforms from your own accounts.
+  icon: icon.svg
+  icon_dark: icon-dark.svg
+  tags:
+  - social
+  - business
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API key
+    placeholder:
+      en_US: btk1_...
+    help:
+      en_US: In ViceVox, open Developers and create an API key. The Sandbox works without a plan, real
+        accounts need a trial or a paid plan.
+    url: https://vicevox.com/docs/api-keys
+tools:
+- tools/list_accounts.yaml
+- tools/create_post.yaml
+- tools/reply.yaml
+- tools/send_message.yaml
+- tools/engage.yaml
+- tools/read_posts.yaml
+- tools/get_post.yaml
+- tools/read_messages.yaml
+- tools/read_notifications.yaml
+- tools/get_profile.yaml
+- tools/get_action.yaml
+- tools/run_action.yaml
+extra:
+  python:
+    source: provider/vicevox.py

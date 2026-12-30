@@ -1,0 +1,74 @@
+identity:
+  name: send_message
+  author: vicevox
+  label:
+    en_US: Send a message
+description:
+  human:
+    en_US: Sends a direct message.
+  llm: Sends a direct message from the user's own account. Show the user the full text first, unless the
+    user set rules for messages.
+parameters:
+- name: account_id
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Account ID
+  human_description:
+    en_US: The ID of the social account that acts, from List accounts.
+  llm_description: The UUID of the social account that acts, from list_accounts.
+- name: to
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: To
+  human_description:
+    en_US: A handle, a profile URL, or the URL or ID of a conversation.
+  llm_description: A handle, a profile URL, or the URL or id of a conversation from read_messages.
+- name: text
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Text
+  human_description:
+    en_US: The text of the message.
+  llm_description: The text of the message.
+- name: media_urls
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Media URLs
+  human_description:
+    en_US: Public https URLs of images or one video, with a comma or a new line between them.
+  llm_description: Public https URLs of images, or of one video, with commas between them. Leave it out
+    for text only.
+- name: idempotency_key
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Idempotency key
+  human_description:
+    en_US: A text that names this write, such as the ID of the workflow run. A second try with the same
+      key does not post twice.
+  llm_description: A text that names this write. Use the same one when you repeat a call that failed,
+    so that it does not post twice.
+output_schema:
+  type: object
+  properties:
+    action_id:
+      type: string
+      description: The ID of the action.
+    status:
+      type: string
+      description: The status of the action, such as succeeded, scheduled, needs_approval or needs_input.
+    url:
+      type: string
+      description: The URL of what the account wrote, or an empty text.
+extra:
+  python:
+    source: tools/send_message.py

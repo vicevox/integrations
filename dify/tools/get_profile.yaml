@@ -1,0 +1,32 @@
+identity:
+  name: get_profile
+  author: vicevox
+  label:
+    en_US: Get a profile
+description:
+  human:
+    en_US: Reads a profile and its counts.
+  llm: 'Reads the profile of a person, or of the account itself when user is left out: name, bio, followers
+    and more.'
+parameters:
+- name: account_id
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Account ID
+  human_description:
+    en_US: The ID of the social account that acts, from List accounts.
+  llm_description: The UUID of the social account that acts, from list_accounts.
+- name: user
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Person
+  human_description:
+    en_US: A handle or a profile URL. Leave it empty for the account itself.
+  llm_description: A handle or a profile URL. Leave it out for the account itself.
+extra:
+  python:
+    source: tools/get_profile.py

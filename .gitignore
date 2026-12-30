@@ -1,0 +1,11 @@
+node_modules/
+/*/dist/
+/*/build/
+vendor/
+*.zip
+*.difypkg
+.DS_Store
+.env
+.fleet/
+__pycache__/
+.venv/

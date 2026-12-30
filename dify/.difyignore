@@ -1,0 +1,10 @@
+.difyignore
+.gitignore
+.venv/
+.env
+__pycache__/
+*.pyc
+*.difypkg
+tests/
+store/
+build/

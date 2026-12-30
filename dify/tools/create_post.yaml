@@ -1,0 +1,94 @@
+identity:
+  name: create_post
+  author: vicevox
+  label:
+    en_US: Create a post
+description:
+  human:
+    en_US: Publishes a post, a thread or a scheduled post from an account.
+  llm: Publishes a post from the user's own social account. It is public. Show the user the account and
+    the full text first, unless the user already agreed to this exact text.
+parameters:
+- name: account_id
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Account ID
+  human_description:
+    en_US: The ID of the social account that acts, from List accounts.
+  llm_description: The UUID of the social account that acts, from list_accounts.
+- name: text
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Text
+  human_description:
+    en_US: The text of the post. It can be empty when the post has media.
+  llm_description: The text of the post.
+- name: media_urls
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Media URLs
+  human_description:
+    en_US: Public https URLs of images or one video, with a comma or a new line between them.
+  llm_description: Public https URLs of images, or of one video, with commas between them. Leave it out
+    for text only.
+- name: title
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Title
+  human_description:
+    en_US: The title, where the platform has one, such as Reddit or YouTube.
+  llm_description: The title. Reddit and YouTube need one.
+- name: destination
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Destination
+  human_description:
+    en_US: A subreddit, a board, a page, a group or a channel, when the post does not go to the account
+      itself.
+  llm_description: 'Where to post when not on the account itself: a subreddit, board, page, group or channel.'
+- name: run_at
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Run at
+  human_description:
+    en_US: 'Publish later: a time with its zone, such as 2027-03-01T09:00:00Z, up to 30 days from now.'
+  llm_description: 'Publish later: an RFC 3339 time with its zone, 1 minute to 30 days from now. Leave
+    it out to publish now.'
+- name: idempotency_key
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Idempotency key
+  human_description:
+    en_US: A text that names this write, such as the ID of the workflow run. A second try with the same
+      key does not post twice.
+  llm_description: A text that names this write. Use the same one when you repeat a call that failed,
+    so that it does not post twice.
+output_schema:
+  type: object
+  properties:
+    action_id:
+      type: string
+      description: The ID of the action.
+    status:
+      type: string
+      description: The status of the action, such as succeeded, scheduled, needs_approval or needs_input.
+    url:
+      type: string
+      description: The URL of what the account wrote, or an empty text.
+extra:
+  python:
+    source: tools/create_post.py

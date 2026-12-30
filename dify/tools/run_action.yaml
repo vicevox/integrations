@@ -1,0 +1,66 @@
+identity:
+  name: run_action
+  author: vicevox
+  label:
+    en_US: Run any action
+description:
+  human:
+    en_US: Runs any other action type of the ViceVox API, such as quote, edit_post or update_profile.
+  llm: Runs an action type that no other ViceVox tool covers, such as quote, delete_post, edit_post, update_profile,
+    list_followers or read_insights. The types and their parameters are at https://vicevox.com/docs/actions.
+    Ask the user before a type that deletes, blocks or replaces something.
+parameters:
+- name: account_id
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Account ID
+  human_description:
+    en_US: The ID of the social account that acts, from List accounts.
+  llm_description: The UUID of the social account that acts, from list_accounts.
+- name: type
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Type
+  human_description:
+    en_US: The action type, such as update_profile.
+  llm_description: The action type, such as quote, delete_post, update_profile, list_followers or read_insights.
+- name: parameters
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Parameters
+  human_description:
+    en_US: 'The parameters as a JSON object, such as {"bio": "Coffee roaster in Oslo"}.'
+  llm_description: 'The parameters of the action as a JSON object in text, such as {"bio": "Coffee roaster
+    in Oslo"}.'
+- name: idempotency_key
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Idempotency key
+  human_description:
+    en_US: A text that names this write, such as the ID of the workflow run. A second try with the same
+      key does not post twice.
+  llm_description: A text that names this write. Use the same one when you repeat a call that failed,
+    so that it does not post twice.
+output_schema:
+  type: object
+  properties:
+    action_id:
+      type: string
+      description: The ID of the action.
+    status:
+      type: string
+      description: The status of the action, such as succeeded, scheduled, needs_approval or needs_input.
+    url:
+      type: string
+      description: The URL of what the account wrote, or an empty text.
+extra:
+  python:
+    source: tools/run_action.py

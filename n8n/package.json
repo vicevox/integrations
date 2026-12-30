@@ -1,0 +1,59 @@
+{
+  "name": "n8n-nodes-vicevox",
+  "version": "0.1.0",
+  "description": "n8n nodes for ViceVox: post, reply, send DMs and read 43 social platforms from your own accounts, and start a workflow on a new comment, mention or message",
+  "license": "MIT",
+  "homepage": "https://vicevox.com/integrations/n8n",
+  "keywords": [
+    "n8n-community-node-package",
+    "vicevox",
+    "social-media",
+    "social-media-automation",
+    "direct-messages",
+    "comments",
+    "ai-agents"
+  ],
+  "author": {
+    "name": "ViceVox",
+    "email": "contact@vicevox.com",
+    "url": "https://vicevox.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vicevox/integrations.git",
+    "directory": "n8n"
+  },
+  "bugs": "https://github.com/vicevox/integrations/issues",
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease",
+    "test": "node --test test/*.test.mts"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/ViceVoxApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ViceVox/ViceVox.node.js",
+      "dist/nodes/ViceVoxTrigger/ViceVoxTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.7.4",
+    "@types/node": "^22.0.0",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

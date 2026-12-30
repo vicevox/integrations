@@ -1,0 +1,24 @@
+identity:
+  name: list_accounts
+  author: vicevox
+  label:
+    en_US: List accounts
+description:
+  human:
+    en_US: Lists the social accounts that the API key can use, with their IDs and platforms.
+  llm: 'Lists the user''s social accounts: id, platform, handle and status. Call it first. The other tools
+    need the id of an account whose status is active.'
+parameters:
+- name: platform
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Platform
+  human_description:
+    en_US: Only accounts of this platform, such as x, instagram or linkedin.
+  llm_description: Only accounts of this platform, by its ID, such as x, instagram, linkedin, tiktok or
+    bluesky.
+extra:
+  python:
+    source: tools/list_accounts.py
