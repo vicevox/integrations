@@ -4,6 +4,7 @@ Usage: dify.py DIFY_API PACKAGE, with the environment of dify.sh.
 """
 
 import base64
+import itertools
 import json
 import os
 import sys
@@ -86,7 +87,7 @@ def run_workflow(nodes: list[dict], outputs: dict[str, list[str]]) -> dict:
     edges = [
         {"id": str(uuid.uuid4()), "source": a["id"], "target": b["id"], "sourceHandle": "source", "targetHandle": "target", "type": "custom",
          "data": {"sourceType": a["data"]["type"], "targetType": b["data"]["type"]}}
-        for a, b in zip(line, line[1:])
+        for a, b in itertools.pairwise(line)
     ]
     draft = f"/apps/{app['id']}/workflows/draft"
     call("POST", draft, json={"graph": {"nodes": line, "edges": edges}, "features": {}})
