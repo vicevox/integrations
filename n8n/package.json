@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-vicevox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n nodes for ViceVox: post, reply, send DMs and read 43 social platforms from your own accounts, and start a workflow on a new comment, mention or message",
   "license": "MIT",
   "homepage": "https://vicevox.com/integrations/n8n",
