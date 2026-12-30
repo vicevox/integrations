@@ -49,7 +49,10 @@ const runs = async ({ id }) => {
 };
 async function until(what, check, seconds = 40) {
 	for (const end = Date.now() + seconds * 1000; Date.now() < end; ) {
-		const found = await check();
+		// A long wait survives a connection that breaks.
+		const found = await check().catch((error) => {
+			if (error.message !== 'fetch failed') throw error;
+		});
 		if (found) return found;
 		await new Promise((resolve) => setTimeout(resolve, 1000));
 	}

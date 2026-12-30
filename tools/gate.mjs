@@ -1,12 +1,12 @@
-// Lets only webhook deliveries through to a local n8n, so the tunnel does not show the rest of it.
-// Usage: gate.mjs LISTEN_PORT N8N_PORT
+// Lets only webhook deliveries through to a local app, so the tunnel does not show the rest of it.
+// Usage: gate.mjs LISTEN_PORT APP_PORT PATH_PREFIX
 
 import http from 'node:http';
 
-const [port, target] = process.argv.slice(2).map(Number);
+const [port, target, prefix] = process.argv.slice(2);
 http
 	.createServer((request, response) => {
-		if (request.method !== 'POST' || !request.url.startsWith('/webhook/')) {
+		if (request.method !== 'POST' || !request.url.startsWith(prefix)) {
 			response.writeHead(404).end();
 			return;
 		}

@@ -1,0 +1,44 @@
+{
+  "name": "@vicevox/piece-vicevox",
+  "version": "0.1.0",
+  "description": "Activepieces piece for ViceVox: post, reply to comments and send direct messages from your own accounts on 43 social platforms, and start a flow on a new comment, mention or message.",
+  "keywords": [
+    "activepieces",
+    "activepieces-piece",
+    "vicevox",
+    "social-media",
+    "social-media-automation"
+  ],
+  "homepage": "https://vicevox.com/integrations/activepieces",
+  "bugs": "https://github.com/vicevox/integrations/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vicevox/integrations.git",
+    "directory": "activepieces"
+  },
+  "license": "MIT",
+  "author": "ViceVox <contact@vicevox.com> (https://vicevox.com)",
+  "main": "./dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "npm run build",
+    "test": "tsc -p . && npm run build && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@activepieces/pieces-common": "0.12.5",
+    "@activepieces/pieces-framework": "0.32.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.0",
+    "nock": "^14.0.17",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

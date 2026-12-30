@@ -6,12 +6,15 @@ comments and DMs, likes and follows from your own social media accounts on 43 pl
 | Folder | What it is | Install |
 | --- | --- | --- |
 | [`n8n/`](n8n) | n8n nodes: an action node, also for AI agents, and a trigger for comments, mentions and messages | `n8n-nodes-vicevox` on npm |
-| [`dify/`](dify) | Dify plugin with twelve tools for workflows and agents | Dify Marketplace |
+| [`activepieces/`](activepieces) | Activepieces piece: four actions, API calls and a trigger for comments, mentions and messages | `@vicevox/piece-vicevox` on npm |
+| [`dify/`](dify) | Dify plugin with twelve tools for workflows and agents | the package in `dify/` |
+| [`wordpress/`](wordpress) | WordPress plugin that shares each new post, GPL-2.0-or-later | the package from `wordpress/build.sh` |
 
 More packages of ViceVox:
 
 - [`vicevox/post-action`](https://github.com/vicevox/post-action): GitHub Action that posts from a workflow, for
   example at each release
+- [`vicevox/comfyui`](https://github.com/vicevox/comfyui): ComfyUI node that posts the images and videos of a workflow
 - [`vicevox/agent-plugin`](https://github.com/vicevox/agent-plugin): plugin for Claude Code, Codex, Cursor, Gemini
   CLI, Hermes Agent and other MCP clients
 
@@ -45,4 +48,4 @@ platforms or with the makers of these tools.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except `wordpress/`, which is GPL-2.0-or-later.
