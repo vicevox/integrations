@@ -1,6 +1,6 @@
 {
   "name": "@vicevox/piece-vicevox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Activepieces piece for ViceVox: post, reply to comments and send direct messages from your own accounts on 43 social platforms, and start a flow on a new comment, mention or message.",
   "keywords": [
     "activepieces",
