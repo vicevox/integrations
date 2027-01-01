@@ -5,6 +5,7 @@ comments and DMs, likes and follows from your own social media accounts on 43 pl
 
 | Folder | What it is | Install |
 | --- | --- | --- |
+| [`cli/`](cli) | Command line tool for people, scripts and coding agents: post, run any action, wait for comments and messages | `vicevox` on npm |
 | [`n8n/`](n8n) | n8n nodes: an action node, also for AI agents, and a trigger for comments, mentions and messages | `n8n-nodes-vicevox` on npm |
 | [`activepieces/`](activepieces) | Activepieces piece: four actions, API calls and a trigger for comments, mentions and messages | `@vicevox/piece-vicevox` on npm |
 | [`dify/`](dify) | Dify plugin with twelve tools for workflows and agents | the package in `dify/` |
