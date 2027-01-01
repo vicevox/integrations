@@ -25,7 +25,7 @@ vicevox login
 vicevox check
 ```
 
-`login` opens a browser, where the person allows the access. On a computer with no browser, the person makes an API key under Developers in ViceVox. Set it as `VICEVOX_API_KEY`, or save it with `vicevox login --with-key < key.txt`. `check` says what is missing, with the command that fixes it.
+`login` opens a browser, where the person allows the access. On a computer with no browser, the person makes an API key under Developers in ViceVox. Set it as `VICEVOX_API_KEY`, or save it with `vicevox login --with-key < key.txt`. Then `check` says what is missing, with the command that fixes it.
 
 ## Add an account
 

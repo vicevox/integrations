@@ -1,6 +1,6 @@
 {
   "name": "vicevox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Command line tool for ViceVox, social media management for AI agents: post, reply, send messages and read from your own accounts on 43 platforms, and wait for new comments and mentions. Starts on a sandbox account with no sign-up.",
   "keywords": [
     "vicevox",
