@@ -1,0 +1,59 @@
+{
+  "name": "vicevox",
+  "version": "0.1.0",
+  "description": "Command line tool for ViceVox, social media management for AI agents: post, reply, send messages and read from your own accounts on 43 platforms, and wait for new comments and mentions. Starts on a sandbox account with no sign-up.",
+  "keywords": [
+    "vicevox",
+    "cli",
+    "social-media",
+    "social-media-api",
+    "social-media-automation",
+    "ai-agents",
+    "coding-agents",
+    "instagram",
+    "tiktok",
+    "linkedin",
+    "twitter",
+    "bluesky"
+  ],
+  "homepage": "https://vicevox.com/docs/cli",
+  "bugs": "https://github.com/vicevox/integrations/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vicevox/integrations.git",
+    "directory": "cli"
+  },
+  "license": "MIT",
+  "author": "ViceVox <contact@vicevox.com> (https://vicevox.com)",
+  "type": "module",
+  "bin": {
+    "vicevox": "dist/main.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/commands.d.ts",
+      "default": "./dist/commands.js"
+    },
+    "./instructions.md": "./instructions.md",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "instructions.md"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
