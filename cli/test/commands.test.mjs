@@ -23,7 +23,8 @@ describe("vicevox", { concurrency: true }, () => {
     assert.equal(version.out.trim(), expected);
     assert.match(command.out, /--idempotency-key KEY/);
     const text = await readFile(new URL("../instructions.md", import.meta.url), "utf8");
-    assert.equal(guide.out, text);
+    // Git can check the file out with other line ends at the end of the last line.
+    assert.equal(guide.out.trimEnd(), text.trimEnd());
   });
 
   it("explains a wrong command with exit code 2", async (t) => {
