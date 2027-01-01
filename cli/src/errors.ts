@@ -57,7 +57,9 @@ function nextOf(problem: Problem): string | undefined {
   if (code === "sandbox_key") {
     return "The person signs up with the claim link of `vicevox check`. For real accounts, then run: vicevox login";
   }
-  if (typeof problem.upgrade === "string") return `The person opens ${problem.upgrade}`;
+  if (typeof problem.upgrade === "string") {
+    return problem.detail.includes(problem.upgrade) ? undefined : `The person opens ${problem.upgrade}`;
+  }
   if (typeof problem.retry_at === "string") return `Try again after ${problem.retry_at}`;
   if (code === "duplicate_text") {
     return `Read the earlier action: vicevox action ${String(problem.action_id)}`;

@@ -225,9 +225,9 @@ interface Step {
 }
 
 const KIND_NAMES: Readonly<Record<Credential["kind"], string>> = {
-  key: "an API key",
-  sandbox: "a sandbox key: it works on sandbox accounts only",
-  oauth: "a sign-in in the browser",
+  key: "with an API key",
+  sandbox: "with a sandbox key, which works on sandbox accounts only",
+  oauth: "through the browser",
 };
 
 /** Asks ViceVox to check a read without running it: the plan, the usage and the limits of the key. */
@@ -275,7 +275,7 @@ const check: Handler = async ({ values, words, userAgent }) => {
     steps.push({ ok: false, detail: "ViceVox does not accept the key any more", next });
     return answer(EXIT.signIn);
   }
-  steps.push({ ok: true, detail: `signed in with ${KIND_NAMES[credential.kind]}`, next: null });
+  steps.push({ ok: true, detail: `signed in ${KIND_NAMES[credential.kind]}`, next: null });
   const active = accounts.filter(({ status }) => status === "active");
   for (const account of accounts) {
     const ok = account.status === "active";

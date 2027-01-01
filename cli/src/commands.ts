@@ -138,7 +138,7 @@ export const COMMANDS = [
   },
   {
     name: "run",
-    summary: "Run any action: reply, like, follow, send_message, read_feed, search, ...",
+    summary: "Run any other action: reply, like, follow, send_message, read_feed, search and more",
     usage: ["<type> [flags]", "<type> '<json>'", "<type> - < parameters.json"],
     options: {
       ...WRITE,
